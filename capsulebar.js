@@ -1,2 +1,23 @@
-function pref(k){try{return __pref(k);}catch(e){return undefined;}}
-const UIView=cls('UIView');const UIColor=cls('UIColor');const UILabel=cls('UILabel');const UIFont=cls('UIFont');const TAG=0x434150;let bars1=4,bars2=4,batt=100,charging=false,wifi=3;for(const old of views('UIView')){try{if(old.tag()===TAG)old.removeFromSuperview();}catch(e){}}function dots(n){let s='';for(let i=0;i<4;i++)s+=(i<n?'●':'○');return s;}function render(v){const showPct=pref('showPercent')!==false;const txt=dots(bars1)+' '+dots(bars2)+(wifi>=0?' ᯤ':'')+(showPct?' '+batt+'%':'');let lbl=v.viewWithTag_(TAG+2);if(!lbl){lbl=UILabel.alloc().initWithFrame_([8,2,220,20]);lbl.setTag_(TAG+2);lbl.setFont_(UIFont.systemFontOfSize_weight_(11,0.3));lbl.setTextColor_(UIColor.whiteColor());v.addSubview_(lbl);}lbl.setText_(txt);const w=16+txt.length*7;v.setFrame_([v.frame()[0],v.frame()[1],w,24]);v.layer().setCornerRadius_(12);v.layer().setMasksToBounds_(true);v.setBackgroundColor_(UIColor.colorWithWhite_alpha_(0,0.55));}function updateBar(self){try{const host=self.foregroundView()||self;const d=self.currentData()||self.currentAggregatedData();if(d){try{const ce=d.cellularEntry();if(ce)bars1=ce.isEnabled()?ce.displayValue():0;}catch(e){}try{const w=d.wifiEntry();if(w)wifi=w.isEnabled()?w.displayValue():-1;}catch(e){}try{const be=d.mainBatteryEntry();if(be){batt=be.capacity();charging=(be.state()===1||be.state()===2);}}catch(e){}}let v=host.viewWithTag_(TAG);if(!v){v=UIView.alloc().initWithFrame_([0,0,150,24]);v.setTag_(TAG);v.setUserInteractionEnabled_(false);host.addSubview_(v);}const hb=host.bounds();const scale=(Number(pref('scale'))||100)/100;const addX=Number(pref('offsetX'))||0;const addY=Number(pref('offsetY'))||0;render(v);const w=v.frame()[2]*scale;v.setFrame_([Math.round(hb[2]-w-8+addX),Math.round(hb[3]/2-12-addY),Math.round(w),24]);host.bringSubviewToFront_(v);}catch(e){}}function refreshAll(){for(const bar of views('STUIStatusBar')){try{updateBar(bar);}catch(e){}}}hook('STUIStatusBar','layoutSubviews',function(self){updateBar(self);});refreshAll();
+// @param: switch | showPercent | 显示电池百分比 | true
+// @param: slider | offsetX | 水平偏移 | 0 | -40-40
+(() => {
+  log("CapsuleBar 0.2.0 starting");
+  var app = r_msg2(r_class("UIApplication"), "sharedApplication");
+  var win = r_msg2(app, "keyWindow");
+  if (!win) { log("CapsuleBar: no keyWindow"); return; }
+  var UIColor = r_class("UIColor");
+  var bg = r_msg2(UIColor, "colorWithWhite:alpha:", 0.0, 0.55);
+  var UIView = r_class("UIView");
+  var v = r_msg2(r_msg2(UIView, "alloc"), "init");
+  r_msg2(v, "setBackgroundColor:", bg);
+  var layer = r_msg2(v, "layer");
+  r_msg2(layer, "setCornerRadius:", 12.0);
+  r_msg2(layer, "setMasksToBounds:", true);
+  var UILabel = r_class("UILabel");
+  var lbl = r_msg2(r_msg2(UILabel, "alloc"), "init");
+  r_msg2(lbl, "setText:", r_nsstr("●●●○ ●●●● 75%"));
+  r_msg2(lbl, "setTextColor:", r_msg2(UIColor, "whiteColor"));
+  r_msg2(v, "addSubview:", lbl);
+  r_msg2(win, "addSubview:", v);
+  log("CapsuleBar: capsule added to keyWindow");
+})();
