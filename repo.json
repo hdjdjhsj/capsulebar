@@ -6,7 +6,7 @@
       "id": "com.hasegawa.capsulebar",
       "name": "双卡胶囊 · CapsuleBar",
       "description": "灵动岛风格胶囊包住双卡信号与电量（同类状态栏插件勿同时启用）",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "symbol": "capsule.fill",
       "author": "長谷川",
       "scriptURL": "https://raw.githubusercontent.com/hdjdjhsj/capsulebar/main/capsulebar.js"
