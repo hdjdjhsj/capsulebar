@@ -1,0 +1,15 @@
+{
+  "name": "長谷川插件源",
+  "description": "長谷川自制 Cyanide/jinsb 插件：双卡胶囊状态栏等。真机测试中，迭代更新。",
+  "packages": [
+    {
+      "id": "com.hasegawa.capsulebar",
+      "name": "双卡胶囊 · CapsuleBar",
+      "version": "0.1.0",
+      "author": "長谷川",
+      "description": "灵动岛风格胶囊包住双卡信号与电量。（同类状态栏插件勿同时启用）",
+      "section": "01 状态栏与灵动岛",
+      "file": "packages/com.hasegawa.capsulebar-0.1.0.json"
+    }
+  ]
+}
